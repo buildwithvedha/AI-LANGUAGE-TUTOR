@@ -12,13 +12,10 @@ import io
 import wave
 
 
-# Load environment variables
 load_dotenv()
 
-# Get Gemini API key
 my_secret = os.getenv("GEMINI_API_KEY")
 
-# Create Gemini client
 client = genai.Client(api_key=my_secret)
 
 
@@ -60,7 +57,7 @@ def correct_sentence(request: sentenceRequest):
 
     try:
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.6-flash",
 
             contents=f"""
             You are an English language tutor.
@@ -124,17 +121,13 @@ def correct_sentence(request: sentenceRequest):
 @app.post("/analyse-audio")
 def analyse_audio(audio: UploadFile = File(...)):
 
-    # Read the audio directly from the browser upload
     audio_bytes = audio.file.read()
 
-    # --------------------------------------------------
-    # STEP 1: AUDIO → TRANSCRIPTION
-    # --------------------------------------------------
 
     try:
 
         transcript_response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.6-flash",
 
             contents=[
                 "Transcribe the speech in this audio. Return only the spoken sentence.",
@@ -152,7 +145,6 @@ def analyse_audio(audio: UploadFile = File(...)):
 
         error_message = str(error).lower()
 
-        # Gemini quota / rate limit
         if (
             "quota" in error_message
             or "resource_exhausted" in error_message
@@ -173,7 +165,7 @@ def analyse_audio(audio: UploadFile = File(...)):
                 )
             )
 
-        # Other Gemini errors
+
         print("Gemini transcription error:", error)
 
         raise HTTPException(
@@ -185,14 +177,10 @@ def analyse_audio(audio: UploadFile = File(...)):
         )
 
 
-    # --------------------------------------------------
-    # STEP 2: TRANSCRIPTION → ENGLISH CORRECTION
-    # --------------------------------------------------
-
     try:
 
         correction_response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.6-flash",
 
             contents=f"""
             You are an English language tutor.
@@ -236,7 +224,6 @@ def analyse_audio(audio: UploadFile = File(...)):
 
         error_message = str(error).lower()
 
-        # Gemini quota / rate limit
         if (
             "quota" in error_message
             or "resource_exhausted" in error_message
@@ -257,7 +244,6 @@ def analyse_audio(audio: UploadFile = File(...)):
                 )
             )
 
-        # Invalid JSON or other Gemini error
         print("Gemini correction error:", error)
 
         raise HTTPException(
@@ -269,9 +255,6 @@ def analyse_audio(audio: UploadFile = File(...)):
         )
 
 
-    # --------------------------------------------------
-    # STEP 3: RETURN RESULT TO FRONTEND
-    # --------------------------------------------------
 
     return {
         "userSentence": result["userSentence"],
@@ -280,11 +263,14 @@ def analyse_audio(audio: UploadFile = File(...)):
         "score": result["score"]
     }
 @app.post("/speak")
-def speak_text(text: str):
+def speak_text(request: sentenceRequest):
+
+    # Speak both the corrected sentence and the explanation
+    text = f"{request.correctedSentence}. {request.explanation}"
 
     try:
         response = client.models.generate_content(
-            model="gemini-2.5-flash-preview-tts",
+            model="gemini-3.1-flash-tts-preview",
 
             contents=text,
 
@@ -326,7 +312,6 @@ def speak_text(text: str):
             detail="The AI speech service is temporarily unavailable. Please try again later."
         )
 
-    # Get audio data
     audio_data = (
         response
         .candidates[0]
@@ -336,7 +321,6 @@ def speak_text(text: str):
         .data
     )
 
-    # Convert PCM audio into WAV
     wav_buffer = io.BytesIO()
 
     with wave.open(wav_buffer, "wb") as wav_file:

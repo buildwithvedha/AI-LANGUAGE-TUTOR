@@ -1,5 +1,6 @@
 import { useRef, useState } from "react"
 import "./App.css"
+
 function App() {
   const [isRecording, setIsRecording] = useState(false)
   const [isAnalyzing, setIsAnalyzing] = useState(false)
@@ -47,14 +48,12 @@ function App() {
     }
   }
 
-
   const stopRecording = () => {
     if (mediaRecorderRef.current) {
       mediaRecorderRef.current.stop()
       setIsRecording(false)
     }
   }
-
 
   const analyseAudio = async (audioBlob) => {
     setIsAnalyzing(true)
@@ -98,7 +97,6 @@ function App() {
   }
 
 
-  // 🔊 HEAR CORRECTION
   const hearCorrection = async () => {
     if (!result) {
       return
@@ -108,11 +106,16 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/speak?text=${encodeURIComponent(
-          result.correctedSentence
-        )}`,
+        "http://127.0.0.1:8000/speak",
         {
-          method: "POST"
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            correctedSentence: result.correctedSentence,
+            explanation: result.explanation
+          })
         }
       )
 
@@ -148,7 +151,6 @@ function App() {
     }
   }
 
-
   return (
     <div className="app">
 
@@ -163,7 +165,6 @@ function App() {
         </div>
 
       </header>
-
 
       <main className="main">
 
@@ -186,7 +187,6 @@ function App() {
 
         </section>
 
-
         <section className="voice-card">
 
           <div className="mic-circle">
@@ -199,7 +199,6 @@ function App() {
 
           </div>
 
-
           <h2>
 
             {isRecording
@@ -210,7 +209,6 @@ function App() {
 
           </h2>
 
-
           <p>
 
             {isRecording
@@ -220,7 +218,6 @@ function App() {
                 : "Tap the microphone and say a sentence in English."}
 
           </p>
-
 
           {!isAnalyzing && (
 
@@ -243,11 +240,9 @@ function App() {
 
         </section>
 
-
         {result && (
 
           <section className="result-card">
-
 
             <div className="result-section">
 
@@ -261,7 +256,6 @@ function App() {
 
             </div>
 
-
             <div className="result-section">
 
               <p className="label">
@@ -274,7 +268,6 @@ function App() {
 
             </div>
 
-
             <div className="result-section">
 
               <p className="label">
@@ -286,7 +279,6 @@ function App() {
               </p>
 
             </div>
-
 
             <div className="score-section">
 
@@ -308,7 +300,6 @@ function App() {
 
             </div>
 
-
             <button
               className="audio-button"
               onClick={hearCorrection}
@@ -320,7 +311,6 @@ function App() {
                 : "🔊 Hear Correction"}
 
             </button>
-
 
           </section>
 
