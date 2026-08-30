@@ -36,20 +36,8 @@ An AI-powered language learning application that helps users practice and improv
 
 ```text
 AI-LANGUAGE-TUTOR/
-│
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── ...
-│   ├── package.json
-│   └── vite.config.js
-│
 ├── backend/
-│   ├── main.py
-│   ├── requirements.txt
-│   └── .env
-│
+├── frontend/
 ├── .gitignore
 └── README.md
 ```
