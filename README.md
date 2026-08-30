@@ -193,7 +193,7 @@ Open a **new terminal**.
 Go back to the project folder:
 
 ```bash
-cd ai-language-tutor
+cd AI-LANGUAGE-TUTOR
 ```
 
 Enter the frontend folder:
@@ -231,7 +231,7 @@ You need **two terminals** running at the same time.
 ### Terminal 1 — Backend
 
 ```bash
-cd ai-language-tutor/backend
+cd AI-LANGUAGE-TUTOR/backend
 venv\Scripts\activate
 uvicorn main:app --reload
 ```
@@ -239,7 +239,7 @@ uvicorn main:app --reload
 ### Terminal 2 — Frontend
 
 ```bash
-cd ai-language-tutor/frontend
+cd AI-LANGUAGE-TUTOR/frontend
 npm run dev
 ```
 
