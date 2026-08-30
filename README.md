@@ -96,7 +96,7 @@ git clone https://github.com/buildwithvedha/AI-LANGUAGE-TUTOR
 Then enter the project folder:
 
 ```bash
-cd ai-language-tutor
+cd AI-LANGUAGE-TUTOR
 ```
 
 ---
