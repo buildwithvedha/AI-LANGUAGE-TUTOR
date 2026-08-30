@@ -19,16 +19,12 @@ An AI-powered language learning application that helps users practice and improv
 
 * React
 * Vite
-* JavaScript
 * CSS
-* MediaRecorder API
 
 ### Backend
 
 * Python
 * FastAPI
-* Uvicorn
-* Pydantic
 
 ### AI
 
@@ -39,7 +35,7 @@ An AI-powered language learning application that helps users practice and improv
 # 📁 Project Structure
 
 ```text
-ai-language-tutor/
+AI-LANGUAGE-TUTOR/
 │
 ├── frontend/
 │   ├── src/
